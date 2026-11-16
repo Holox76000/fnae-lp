@@ -8,7 +8,6 @@ const BLUE_DARK = "#1565A0";
 const ORANGE = "#ED6952";
 
 const LINKS = {
-  essentielMensuel: "https://fnae.fr/adhesion/essentiel-mensuel/",
   essentielAnnuel: "https://fnae.fr/adhesion/essentiel-annuel/",
   proMensuel: "https://fnae.fr/adhesion/pro-mensuel/",
   proAnnuel: "https://fnae.fr/adhesion/pro-annuel/",
@@ -42,8 +41,10 @@ const faqs = [
 const pricingPlans = [
   {
     name: "Essentiel",
-    price: "2",
+    // L'Essentiel n'existe qu'en annuel cote paiement : pas de mensuel a proposer.
+    price: "15",
     annual: "15",
+    annualOnly: true,
     popular: false,
     features: [
       "Espace adhérent",
@@ -53,13 +54,14 @@ const pricingPlans = [
       "Annuaire Mon-Presta.fr",
     ],
     cta: "Choisir Essentiel",
-    hrefMensuel: LINKS.essentielMensuel,
+    hrefMensuel: LINKS.essentielAnnuel,
     hrefAnnuel: LINKS.essentielAnnuel,
   },
   {
     name: "Pro",
     price: "6,50",
     annual: "64",
+    annualOnly: false,
     popular: true,
     features: [
       "Tout l'Essentiel inclus",
@@ -77,6 +79,7 @@ const pricingPlans = [
     name: "Premium",
     price: "12",
     annual: "139",
+    annualOnly: false,
     popular: false,
     features: [
       "Tout le Pro inclus",
@@ -133,7 +136,8 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 }
 
 function PricingCard({ plan }: { plan: typeof pricingPlans[number] }) {
-  const [annual, setAnnual] = useState(true);
+  const [monthlyPicked, setMonthlyPicked] = useState(false);
+  const annual = plan.annualOnly || !monthlyPicked;
   return (
     <div
       style={plan.popular ? { backgroundColor: BLUE } : undefined}
@@ -162,14 +166,20 @@ function PricingCard({ plan }: { plan: typeof pricingPlans[number] }) {
           {annual ? "/an" : "/mois"}
         </span>
       </div>
-      <button
-        onClick={() => setAnnual(!annual)}
-        className={`text-xs mb-6 text-left underline underline-offset-2 ${
-          plan.popular ? "text-blue-200" : "text-gray-400"
-        }`}
-      >
-        {annual ? `Ou ${plan.price} €/mois` : `Ou ${plan.annual} €/an (−20%)`}
-      </button>
+      {plan.annualOnly ? (
+        <p className={`text-xs mb-6 ${plan.popular ? "text-blue-200" : "text-gray-400"}`}>
+          Tarif annuel uniquement
+        </p>
+      ) : (
+        <button
+          onClick={() => setMonthlyPicked((v) => !v)}
+          className={`text-xs mb-6 text-left underline underline-offset-2 ${
+            plan.popular ? "text-blue-200" : "text-gray-400"
+          }`}
+        >
+          {annual ? `Ou ${plan.price} €/mois` : `Ou ${plan.annual} €/an (−20%)`}
+        </button>
+      )}
       <ul className="space-y-3 flex-1 mb-8">
         {plan.features.map((f) => (
           <li key={f} className="flex items-start gap-2 text-sm">
@@ -513,7 +523,7 @@ export default function ConformitePage() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-6">
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">Tarifs</h2>
-            <p className="text-gray-500 text-lg">Tranquillité juridique à partir de 2 € / mois.</p>
+            <p className="text-gray-500 text-lg">Tranquillité juridique à partir de 15 € / an.</p>
           </div>
           <div className="flex justify-center mb-10">
             <div className="inline-flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 px-4 py-2 rounded-full text-sm font-medium">
