@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useViewContent } from "../../ui/tracking";
+import { useState } from "react";
+import { fbqTrack, usePixel } from "../../ui/tracking";
 
 const LINKS = {
   essentielAnnuel: "https://fnae.fr/adhesion/essentiel-annuel/",
@@ -75,26 +75,11 @@ function Check() {
 export default function ChoixPage() {
   const [annual, setAnnual] = useState(true);
 
-  useViewContent("ce_choix");
+  usePixel("ce_choix");
 
-  useEffect(() => {
-    const w = window as any;
-    if (w.fbq) return;
-    const f: any = function (...args: any[]) { f.callMethod ? f.callMethod.apply(f, args) : f.queue.push(args); };
-    w.fbq = w._fbq = f;
-    f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
-    const s = document.createElement("script");
-    s.async = true; s.src = "https://connect.facebook.net/en_US/fbevents.js";
-    document.head.appendChild(s);
-    w.fbq("init", "3020497201339683");
-    w.fbq("track", "PageView");
-  }, []);
 
   // L'événement part au moment où l'on quitte la page vers le paiement.
-  const trackCTA = () => {
-    const w = window as any;
-    if (typeof w.fbq === "function") w.fbq("track", "AddToCart");
-  };
+  const trackCTA = () => fbqTrack("AddToCart");
 
   return (
     <div className="lp-ed min-h-screen flex flex-col">

@@ -587,23 +587,31 @@ export default function CEPage() {
             "radial-gradient(80rem 40rem at 78% -10%, rgba(26,114,180,0.55), transparent 60%), radial-gradient(45rem 30rem at 8% 110%, rgba(237,105,82,0.20), transparent 65%)",
         }}
       >
-        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-0 lg:pt-24">
-          <div className="grid lg:grid-cols-[1.08fr_0.92fr] gap-12 lg:gap-16 items-start pb-16">
+        {/* Ordre mobile : accroche → prix → CTA → argumentaire. Le CTA doit
+            rester au-dessus de la ligne de flottaison sur un 390×844, d'où
+            les espacements et les tailles réduits sous `sm`. 93 % du trafic
+            de cette LP est mobile. */}
+        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-8 sm:pt-16 pb-0 lg:pt-24">
+          {/* gap nul hors `lg` : en pile mobile l'espacement est porté par les
+              marges des blocs, un gap s'y ajouterait et repousserait le CTA. */}
+          <div className="grid lg:grid-cols-[1.08fr_0.92fr] gap-0 lg:gap-16 items-start pb-12 sm:pb-16">
             {/* Colonne récit */}
-            <div className="text-white">
-              <div data-rise style={{ animationDelay: "0ms" }} className="flex items-center gap-3 mb-8">
+            <div className="text-white contents lg:block">
+              <div data-rise style={{ animationDelay: "0ms" }} className="flex items-center gap-3 mb-4 sm:mb-8 order-1">
                 <Stars className="h-[18px]" />
                 <span className="text-sm font-semibold">4,8/5</span>
                 <span className="text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>· 471 avis Trustpilot</span>
               </div>
 
-              <h1 data-rise style={{ animationDelay: "70ms" }} className="display text-[2.6rem] sm:text-6xl lg:text-[4.1rem] mb-7">
+              <h1 data-rise style={{ animationDelay: "70ms" }} className="display text-[2.1rem] leading-[1.08] sm:text-6xl sm:leading-tight lg:text-[4.1rem] mb-5 sm:mb-7 order-2">
                 Le{" "}
                 <em className="italic" style={{ color: "var(--accent)" }}>comité d&apos;entreprise</em>
                 {" "}des auto-entrepreneurs.
               </h1>
 
-              <p data-rise className="text-lg sm:text-xl leading-relaxed max-w-2xl" style={{ animationDelay: "140ms", color: "rgba(255,255,255,0.74)" }}>
+              {/* Sous le CTA sur mobile : l'argumentaire détaillé n'a pas à
+                  repousser l'offre hors de l'écran. */}
+              <p data-rise className="text-base sm:text-xl leading-relaxed max-w-2xl order-4 mt-8 lg:mt-0" style={{ animationDelay: "140ms", color: "rgba(255,255,255,0.74)" }}>
                 Des réductions négociées chez{" "}
                 <strong className="font-semibold" style={{ color: "#fff" }}>+350 enseignes</strong>{" "}
                 (cinéma, parcs, vacances, courses, abonnements), et vos assurances, mutuelle et outils pros à tarif FNAE.
@@ -611,19 +619,19 @@ export default function CEPage() {
             </div>
 
             {/* Colonne offre */}
-            <div data-rise style={{ animationDelay: "280ms" }} className="bg-white rounded-[4px] p-8 sm:p-9" >
+            <div data-rise style={{ animationDelay: "160ms" }} className="bg-white rounded-[4px] p-6 sm:p-9 order-3" >
               <Eyebrow>Adhésion Essentiel · à partir de</Eyebrow>
-              <div className="flex items-baseline gap-2 mt-5 mb-1">
-                <span className="display num text-[4.5rem] leading-none">15</span>
-                <span className="display text-2xl" style={{ color: "var(--muted)" }}>€ / an</span>
+              <div className="flex items-baseline gap-2 mt-3 sm:mt-5 mb-1">
+                <span className="display num text-[3.25rem] sm:text-[4.5rem] leading-none">15</span>
+                <span className="display text-xl sm:text-2xl" style={{ color: "var(--muted)" }}>€ / an</span>
               </div>
-              <p className="text-sm mb-7" style={{ color: "var(--muted)" }}>
+              <p className="text-sm mb-5 sm:mb-7" style={{ color: "var(--muted)" }}>
                 soit <strong style={{ color: "var(--ink)" }}>1,25 € / mois</strong>, rentabilisé dès la première réduction utilisée.
               </p>
               <CTA href="/lp-ce-auto-entrepreneur/choix/" className="w-full justify-center">
                 Activer mes avantages
               </CTA>
-              <ul className="mt-7 pt-7 border-t rule space-y-3">
+              <ul className="mt-5 pt-5 sm:mt-7 sm:pt-7 border-t rule space-y-3">
                 {[
                   "Accès immédiat au catalogue complet",
                   "Bons d'achat et e-billets en quelques clics",

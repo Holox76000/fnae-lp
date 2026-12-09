@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { CTA, Eyebrow, FAQItem, Icon } from "../ui/editorial";
-import { fbqTrack, pushEvent, useViewContent } from "../ui/tracking";
+import { fbqTrack, pushEvent, usePixel } from "../ui/tracking";
 
 const CALENDLY_URL = "https://calendly.com/fnaeacademy/preparez-votre-formation";
 const QUALIOPI_CERT_URL =
@@ -230,30 +230,12 @@ const FAQS = [
 
 // ─── Page principale ──────────────────────────────────────────────────────
 export default function FormationAutoEntrepreneurPage() {
-  useViewContent("formation_ae");
+  usePixel("formation_ae");
 
-  // PageView + Calendly assets + Calendly event listener
+  // PageView dataLayer + Calendly assets + Calendly event listener
+  // (le PageView pixel est porté par usePixel ci-dessus)
   useEffect(() => {
     pushEvent("PageView");
-
-    // Init Pixel Meta si GTM ne l'a pas déjà chargé (même pattern que les autres LP)
-    {
-      /* eslint-disable @typescript-eslint/no-explicit-any */
-      const w = window as any;
-      if (!w.fbq) {
-        const f: any = function (...args: any[]) {
-          if (f.callMethod) { f.callMethod(...args); } else { f.queue.push(args); }
-        };
-        w.fbq = w._fbq = f;
-        f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
-        const s = document.createElement("script");
-        s.async = true; s.src = "https://connect.facebook.net/en_US/fbevents.js";
-        document.head.appendChild(s);
-        w.fbq("init", "3020497201339683");
-        w.fbq("track", "PageView");
-      }
-      /* eslint-enable @typescript-eslint/no-explicit-any */
-    }
 
     // Charger les assets Calendly
     if (!document.querySelector('link[href*="calendly.com/assets/external/widget.css"]')) {

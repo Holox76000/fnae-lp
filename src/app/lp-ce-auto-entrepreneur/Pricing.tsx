@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { fbqTrack } from "../ui/tracking";
+
 const LINKS = {
   essentielAnnuel: "https://fnae.fr/adhesion/essentiel-annuel/",
   proMensuel: "https://fnae.fr/adhesion/pro-mensuel/",
@@ -31,10 +33,7 @@ export default function Pricing() {
   const [proAnnual, setProAnnual] = useState(true);
   const [premiumAnnual, setPremiumAnnual] = useState(true);
 
-  const trackCTA = () => {
-    const w = window as unknown as { fbq?: (...a: unknown[]) => void };
-    if (typeof w.fbq === "function") w.fbq("track", "AddToCart");
-  };
+  const trackCTA = () => fbqTrack("AddToCart");
 
   return (
           <section id="tarifs" className="py-24 px-5 sm:px-8 border-b rule" style={{ backgroundColor: "var(--paper-2)" }}>
