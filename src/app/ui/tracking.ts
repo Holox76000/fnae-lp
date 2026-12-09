@@ -5,11 +5,22 @@ import { useEffect, useRef } from "react";
 /** Pixel Meta des LP : un seul ID pour toutes les pages. */
 export const META_PIXEL_ID = "3020497201339683";
 
+/**
+ * Bras du test A/B en cours, posé par le script `beforeInteractive` de la LP.
+ * `null` sur les pages sans test. Joint à chaque événement pour que l'analyse
+ * se fasse sur l'affectation réelle et non sur une reconstruction a posteriori.
+ */
+function abVariant(): string | null {
+  const v = (window as unknown as { __fnaeAb?: string }).__fnaeAb;
+  return v === "A" || v === "B" ? v : null;
+}
+
 /** Événement dataLayer, consommé par les deux containers GTM. */
 export function pushEvent(name: string, params?: Record<string, unknown>) {
   const w = window as { dataLayer?: object[] };
+  const ab = abVariant();
   w.dataLayer = w.dataLayer || [];
-  w.dataLayer.push({ event: name, ...params });
+  w.dataLayer.push({ event: name, ...(ab ? { ab_headline: ab } : {}), ...params });
 }
 
 type Fbq = ((...args: unknown[]) => void) & {
@@ -77,7 +88,15 @@ export function ensurePixel() {
 
   if (!w.__fnaePageViewSent) {
     w.__fnaePageViewSent = true;
-    w.fbq("trackSingle", META_PIXEL_ID, "PageView");
+    const ab = abVariant();
+    if (ab) {
+      w.fbq("trackSingle", META_PIXEL_ID, "PageView", { ab_headline: ab });
+      // Événement dédié : donne un dénominateur propre (une affectation par
+      // chargement) sans dépendre du mapping GTM des autres événements.
+      pushEvent("ab_assigned");
+    } else {
+      w.fbq("trackSingle", META_PIXEL_ID, "PageView");
+    }
   }
 }
 
@@ -90,7 +109,9 @@ export function fbqTrack(name: string, params?: Record<string, unknown>) {
   ensurePixel();
   const w = window as unknown as PixelWindow;
   if (typeof w.fbq !== "function") return;
-  if (params) w.fbq("trackSingle", META_PIXEL_ID, name, params);
+  const ab = abVariant();
+  const full = ab ? { ab_headline: ab, ...params } : params;
+  if (full) w.fbq("trackSingle", META_PIXEL_ID, name, full);
   else w.fbq("trackSingle", META_PIXEL_ID, name);
 }
 

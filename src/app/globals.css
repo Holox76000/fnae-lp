@@ -126,3 +126,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .lp-ed details.faq > summary .bar { transition: none; }
 }
+
+/* Test A/B du titre du hero (LP CE).
+   A est le défaut : si le script d'affectation ne tourne pas (JS coupé, erreur),
+   la page reste cohérente au lieu d'afficher les deux titres l'un sous l'autre. */
+.ab-b { display: none; }
+[data-ab="B"] .ab-a { display: none; }
+[data-ab="B"] .ab-b { display: inline; }

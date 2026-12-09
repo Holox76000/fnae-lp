@@ -11,6 +11,19 @@ const LINKS = {
   premiumAnnuel: "https://fnae.fr/adhesion/premium-annuel/",
 };
 
+// Test A/B du titre du hero. `accent` est la portion en orange italique :
+// A met l'emphase sur la catégorie, B sur le gain.
+//
+// Contrainte mesurée, à tenir pour toute reformulation : sur 390 px le titre
+// doit rester sur 2 lignes et sur 360 px sur 3, sinon le CTA se décale et le
+// test mesure la mise en page au lieu de la copie. Le nombre de caractères ne
+// suffit pas à le prédire — un mot long insécable (« économisez ») casse la
+// ligne à 45 caractères là où 47 passent. Vérifier dans le navigateur.
+const HEADLINES = {
+  A: { before: "Le ", accent: "comité d’entreprise", after: " des auto-entrepreneurs." },
+  B: { before: "Auto-entrepreneur : vos dépenses jusqu’à ", accent: "−50 %", after: "." },
+};
+
 const faqs = [
   {
     q: "Comment j'accède aux réductions ?",
@@ -603,10 +616,20 @@ export default function CEPage() {
                 <span className="text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>· 471 avis Trustpilot</span>
               </div>
 
+              {/* Test A/B headline — les deux bras sont dans le HTML, le script
+                  de `layout.tsx` en masque un avant le premier paint. Voir
+                  HEADLINES en tête de fichier pour changer une formulation. */}
               <h1 data-rise style={{ animationDelay: "70ms" }} className="display text-[2.1rem] leading-[1.08] sm:text-6xl sm:leading-tight lg:text-[4.1rem] mb-5 sm:mb-7 order-2">
-                Le{" "}
-                <em className="italic" style={{ color: "var(--accent)" }}>comité d&apos;entreprise</em>
-                {" "}des auto-entrepreneurs.
+                <span className="ab-a">
+                  {HEADLINES.A.before}
+                  <em className="italic" style={{ color: "var(--accent)" }}>{HEADLINES.A.accent}</em>
+                  {HEADLINES.A.after}
+                </span>
+                <span className="ab-b">
+                  {HEADLINES.B.before}
+                  <em className="italic" style={{ color: "var(--accent)" }}>{HEADLINES.B.accent}</em>
+                  {HEADLINES.B.after}
+                </span>
               </h1>
 
               {/* Sous le CTA sur mobile : l'argumentaire détaillé n'a pas à
