@@ -99,7 +99,7 @@ function TrustpilotBadge() {
   return (
     <div
       style={{ backgroundColor: BLUE_DARK }}
-      className="inline-flex items-center gap-3 rounded-full px-5 py-2.5 mb-8"
+      className="inline-flex flex-wrap justify-center items-center gap-x-3 gap-y-1 max-w-full rounded-full px-4 sm:px-5 py-2.5 mb-8"
     >
       <img
         src="https://cdn.trustpilot.net/brand-assets/4.1.0/stars/stars-4.5.svg"

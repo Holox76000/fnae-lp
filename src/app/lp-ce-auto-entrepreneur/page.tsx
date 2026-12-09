@@ -724,7 +724,11 @@ export default function CEPage() {
             </h2>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* `relative` est nécessaire, pas décoratif : les `sr-only` du tableau
+              sont en `position: absolute`. Sans bloc conteneur positionné ici,
+              elles se calent sur le bloc initial, échappent à `overflow-x-auto`
+              et débordent de la page — 135 px de scroll horizontal sur mobile. */}
+          <div className="relative overflow-x-auto">
             <table className="w-full border-collapse bg-white border rule" style={{ minWidth: 560 }}>
               <caption className="sr-only">
                 Avantages dont bénéficie un salarié, un indépendant seul, et un indépendant adhérent FNAE
