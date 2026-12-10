@@ -32,7 +32,11 @@ const json = (body, status = 200) =>
   });
 
 export default async (req) => {
-  const store = getStore(STORE);
+  // Cohérence forte : par défaut `list()` est éventuellement cohérent et
+  // accuse jusqu'à ~80 s de retard — mesuré en production. Sur une lecture
+  // manuelle et rare, la latence supplémentaire ne coûte rien ; lire des
+  // chiffres périmés en croyant arbitrer un test, si.
+  const store = getStore({ name: STORE, consistency: "strong" });
 
   if (req.method === "POST") {
     // Refus uniquement quand l'origine est présente et étrangère : une origine
