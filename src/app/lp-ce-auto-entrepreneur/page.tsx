@@ -1,4 +1,5 @@
 import { CTA, Eyebrow, FAQItem, Icon } from "../ui/editorial";
+import { essentielAnnuel, essentielMensuelEquivalent } from "../ui/pricing";
 import Pixel from "./Pixel";
 import Pricing from "./Pricing";
 
@@ -645,11 +646,11 @@ export default function CEPage() {
             <div data-rise style={{ animationDelay: "160ms" }} className="bg-white rounded-[4px] p-6 sm:p-9 order-3" >
               <Eyebrow>Adhésion Essentiel · à partir de</Eyebrow>
               <div className="flex items-baseline gap-2 mt-3 sm:mt-5 mb-1">
-                <span className="display num text-[3.25rem] sm:text-[4.5rem] leading-none">15</span>
+                <span className="display num text-[3.25rem] sm:text-[4.5rem] leading-none">{essentielAnnuel()}</span>
                 <span className="display text-xl sm:text-2xl" style={{ color: "var(--muted)" }}>€ / an</span>
               </div>
               <p className="text-sm mb-5 sm:mb-7" style={{ color: "var(--muted)" }}>
-                soit <strong style={{ color: "var(--ink)" }}>1,25 € / mois</strong>, rentabilisé dès la première réduction utilisée.
+                soit <strong style={{ color: "var(--ink)" }}>{essentielMensuelEquivalent()} € / mois</strong>, rentabilisé dès la première réduction utilisée.
               </p>
               <CTA href="/lp-ce-auto-entrepreneur/choix/" className="w-full justify-center">
                 Activer mes avantages

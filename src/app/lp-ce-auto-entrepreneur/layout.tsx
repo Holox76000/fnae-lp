@@ -1,3 +1,19 @@
+import { essentielAnnuel, prochainChangement } from "../ui/pricing";
+
+/**
+ * Sentinelle de prix : expose dans le HTML le tarif effectivement figé au
+ * build, et la prochaine échéance connue. `netlify/functions/pricing-watch`
+ * les relit en production pour savoir si une reconstruction est nécessaire.
+ * Sans ça, la fonction devrait redéclarer le calendrier de son côté et les
+ * deux finiraient par diverger.
+ */
+export const metadata = {
+  other: {
+    "fnae-essentiel-annuel": String(essentielAnnuel()),
+    "fnae-prochain-changement": prochainChangement() ?? "aucun",
+  },
+};
+
 /**
  * Affectation du bras A/B avant le premier paint.
  *

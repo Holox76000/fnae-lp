@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { fbqTrack, usePixel } from "../../ui/tracking";
+import { essentielAnnuel } from "../../ui/pricing";
 
 const LINKS = {
   essentielAnnuel: "https://fnae.fr/adhesion/essentiel-annuel/",
@@ -17,8 +18,8 @@ const PLANS = [
     name: "Essentiel",
     tag: null,
     // L'Essentiel n'existe qu'en annuel côté paiement : même offre dans les deux positions du switch.
-    annual: { price: "15", unit: "€ / an", note: "Adhésion syndicale, tarif annuel uniquement", href: LINKS.essentielAnnuel },
-    monthly: { price: "15", unit: "€ / an", note: "Adhésion syndicale, tarif annuel uniquement", href: LINKS.essentielAnnuel },
+    annual: { price: String(essentielAnnuel()), unit: "€ / an", note: "Adhésion syndicale, tarif annuel uniquement", href: LINKS.essentielAnnuel },
+    monthly: { price: String(essentielAnnuel()), unit: "€ / an", note: "Adhésion syndicale, tarif annuel uniquement", href: LINKS.essentielAnnuel },
     features: [
       "CE Club réductions +350 enseignes",
       "Chatbot juridique 24/7",

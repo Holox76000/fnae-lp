@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { fbqTrack } from "../ui/tracking";
+import { essentielAnnuel } from "../ui/pricing";
 
 const LINKS = {
   essentielAnnuel: "https://fnae.fr/adhesion/essentiel-annuel/",
@@ -64,7 +65,7 @@ export default function Pricing() {
             <div className="p-8 border-b rule">
               <Eyebrow>Essentiel</Eyebrow>
               <div className="flex items-baseline gap-1.5 mt-4 mb-1">
-                <span className="display num text-6xl">15</span>
+                <span className="display num text-6xl">{essentielAnnuel()}</span>
                 <span className="display text-xl" style={{ color: "var(--muted)" }}>€ /an</span>
               </div>
               <p className="text-[13px]" style={{ color: "var(--muted)" }}>

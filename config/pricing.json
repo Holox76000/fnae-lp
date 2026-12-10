@@ -1,0 +1,18 @@
+{
+  "_comment": [
+    "Source de verite unique des tarifs dates. Lue a la construction par",
+    "src/app/ui/pricing.ts (les pages sont en export statique, le prix est donc",
+    "fige au build) et par netlify/functions/pricing-watch.mjs, qui declenche une",
+    "reconstruction quand une echeance est franchie.",
+    "",
+    "`from` est un instant UTC. Pour une bascule au 1er janvier heure de Paris",
+    "(UTC+1 en hiver), c'est le 31 decembre a 23:00:00Z. Ecrire 2027-01-01T00:00:00Z",
+    "ferait basculer le prix une heure trop tard pour les visiteurs francais.",
+    "",
+    "Les echeances doivent rester triees par ordre chronologique croissant."
+  ],
+  "essentielAnnuel": [
+    { "from": "2000-01-01T00:00:00Z", "prix": 15 },
+    { "from": "2026-12-31T23:00:00Z", "prix": 18 }
+  ]
+}
