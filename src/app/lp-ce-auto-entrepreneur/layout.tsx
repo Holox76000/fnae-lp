@@ -25,11 +25,46 @@ window.__fnaeAb = v;
 document.documentElement.setAttribute("data-ab", v);
 })();`;
 
+/**
+ * Collecte : la LP envoie ses événements à notre propre endpoint.
+ *
+ * `sendBeacon` plutôt que `fetch` : le navigateur garde la requête en vol
+ * pendant la navigation, donc le clic sur le CTA est compté même si la page
+ * suivante se charge immédiatement. Un `fetch` serait annulé au déchargement
+ * et on perdrait précisément l'événement qui porte le résultat du test.
+ *
+ * Script placé après `{children}` : le DOM est analysé, les liens existent, et
+ * l'écouteur est en place avant qu'un clic soit humainement possible — pas de
+ * dépendance à l'hydratation React.
+ */
+const COLLECT = `(function(){
+var v = window.__fnaeAb;
+if (v !== "A" && v !== "B") return;
+
+function send(e) {
+  try { navigator.sendBeacon("/api/ab", new Blob([JSON.stringify({v: v, e: e})], {type: "application/json"})); } catch (err) {}
+}
+
+// Ce layout couvre aussi /choix. Sans ce filtre, une visite compterait deux
+// affectations — une sur la LP, une sur /choix — et le dénominateur du taux
+// de clic serait gonflé par les gens qui ont justement clique.
+if (location.pathname.indexOf("/choix") === -1) send("assigned");
+
+var hero = document.querySelector("section.grain");
+document.addEventListener("click", function (ev) {
+  var a = ev.target && ev.target.closest ? ev.target.closest("a") : null;
+  if (!a || a.href.indexOf("/lp-ce-auto-entrepreneur/choix") === -1) return;
+  var zone = hero && hero.contains(a) ? "cta_hero" : (a.closest("header") ? "cta_header" : "cta_page");
+  send(zone);
+}, true);
+})();`;
+
 export default function CELayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: ASSIGN }} />
       {children}
+      <script dangerouslySetInnerHTML={{ __html: COLLECT }} />
     </>
   );
 }

@@ -1,3 +1,9 @@
 [build]
   command = "npm run build"
   publish = "out"
+
+# Fonction de collecte du test A/B (voir netlify/functions/ab.mjs).
+# Le site est en export statique : la fonction est le seul morceau dynamique.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
