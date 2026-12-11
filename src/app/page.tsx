@@ -34,7 +34,25 @@ export default function Home() {
             href="/lp-formation-auto-entrepreneur"
             className="block bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition font-medium"
           >
-            Formation Auto-Entrepreneur →
+            Formation · Mode d&apos;emploi micro-entreprise →
+          </Link>
+          <Link
+            href="/lp-formation-tva-facturation-electronique"
+            className="block bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition font-medium"
+          >
+            Formation · TVA et facturation électronique →
+          </Link>
+          <Link
+            href="/lp-formation-communication-prospection"
+            className="block bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition font-medium"
+          >
+            Formation · Communication et prospection →
+          </Link>
+          <Link
+            href="/lp-formation-prospection-digitale"
+            className="block bg-blue-900 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition font-medium"
+          >
+            Formation · Prospection et communication digitale →
           </Link>
           <Link
             href="/lp-logiciel-facturation"
